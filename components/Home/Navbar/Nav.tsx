@@ -14,7 +14,6 @@ import {
 } from "react-icons/fa";
 import { BiDownload } from "react-icons/bi";
 import { IoCloseSharp, IoMenuSharp } from "react-icons/io5";
-import { GiSkills } from "react-icons/gi";
 import { useTheme } from "../../../app/ThemeProvider";
 
 const navLinks = [

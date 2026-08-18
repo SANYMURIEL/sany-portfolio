@@ -13,25 +13,23 @@ import ParticlesBackground from "./ParticlesBackground";
 
 const variants = {
   container: {
-    // Augmentation de l'offset Y initial pour un effet de "glissement vers le haut" plus prononcé (parallax à l'apparition)
-    // Ajout d'une légère mise à l'échelle pour un effet de "zoom" subtil
     hidden: { opacity: 0, y: 150, scale: 0.95 },
-    visible: { opacity: 1, y: 0, scale: 1, transition: { staggerChildren: 0.2, duration: 1.2, ease: "easeOut" } }, // Durée ajustée pour une animation plus fluide
+    visible: { opacity: 1, y: 0, scale: 1, transition: { staggerChildren: 0.2, duration: 1.2, ease: "easeOut" as const } },
   },
   text: { hidden: { opacity: 0, x: -50 }, visible: { opacity: 1, x: 0 } },
   image: {
     hidden: { opacity: 0, scale: 0.8 },
-    visible: { opacity: 1, scale: 1, transition: { duration: 0.8, type: "spring", stiffness: 100 } },
+    visible: { opacity: 1, scale: 1, transition: { duration: 0.8, type: "spring" as const, stiffness: 100 } },
     hover: { scale: 1.05, transition: { duration: 0.3 } },
   },
   button: {
     hidden: { opacity: 0, y: 20 },
     visible: { opacity: 1, y: 0, transition: { delay: 0.8, duration: 0.6 } },
-    hover: { scale: 1.1, transition: { duration: 0.3, yoyo: Infinity } },
+    hover: { scale: 1.1, transition: { duration: 0.3 } },
   },
   socialIcon: {
     hidden: { opacity: 0, x: -20, rotate: -45 },
-    visible: { x: 0, rotate: 0, opacity: 1, transition: { type: "spring", stiffness: 120 } },
+    visible: { x: 0, rotate: 0, opacity: 1, transition: { type: "spring" as const, stiffness: 120 } },
   },
   socialIconHover: {
     scale: 1.2,
@@ -46,7 +44,7 @@ const variants = {
 };
 
 const Hero = () => {
-  const [hoveredIcon, setHoveredIcon] = useState(null);
+  const [hoveredIcon, setHoveredIcon] = useState<string | null>(null);
   const { isDarkMode } = useTheme(); // Utilisation du hook useTheme pour le mode sombre
 
   const handleScrollToContact = useCallback((e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -100,7 +98,7 @@ const Hero = () => {
           {/* Contenu textuel du Hero */}
           <div className="flex-1 text-center md:text-left">
             <motion.h2 variants={variants.text} className={`text-4xl sm:text-6xl font-medium ${isDarkMode ? "text-white" : "text-[#2D2D2D]"}`}>
-              Hi! I'm <span className="font-bold text-[#5b49d1]">SANY Muriel</span>
+              Hi! I&apos;m <span className="font-bold text-[#5b49d1]">SANY Muriel</span>
             </motion.h2>
             <motion.div className="text-[#5b49d1] font-bold text-lg mt-2">
               <Typewriter options={{ strings: ["Designer", "Developer", "UX/UI Expert"], autoStart: true, loop: true }} />

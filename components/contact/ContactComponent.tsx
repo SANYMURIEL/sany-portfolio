@@ -19,25 +19,25 @@ const contactData = {
 
 // Variantes pour l'animation d'apparition de l'ensemble de la section
 const sectionVariants = {
-  hidden: { opacity: 0, y: 100, scale: 0.95, rotateX: 5, transformPerspective: 1000 }, // Commence plus bas, légèrement incliné et plus petit
+  hidden: { opacity: 0, y: 100, scale: 0.95, rotateX: 5, transformPerspective: 1000 },
   visible: {
     opacity: 1,
     y: 0,
     scale: 1,
-    rotateX: 0, // Revient à la position normale
+    rotateX: 0,
     transition: {
-      duration: 1.2, // Durée de l'animation d'entrée
-      ease: "easeOut",
-      when: "beforeChildren", // Anime le conteneur avant ses enfants
-      staggerChildren: 0.1, // Délai entre les animations des enfants
+      duration: 1.2,
+      ease: "easeOut" as const,
+      when: "beforeChildren",
+      staggerChildren: 0.1,
     },
   },
 };
 
 // Variantes pour l'animation d'apparition des éléments individuels
 const itemVariants = {
-  hidden: { y: 30, opacity: 0 }, // Commence légèrement plus bas et invisible
-  visible: { y: 0, opacity: 1, transition: { duration: 0.7, ease: "easeOut" } }, // Glisse vers le haut et devient visible
+  hidden: { y: 30, opacity: 0 },
+  visible: { y: 0, opacity: 1, transition: { duration: 0.7, ease: "easeOut" as const } },
 };
 
 const ContactComponent = () => {
@@ -170,7 +170,7 @@ const ContactComponent = () => {
               Get <span className="text-[#5b49d1]">In Touch</span>
             </h2>
             <p className={`${isDarkMode ? "text-gray-400" : "text-[#666666]"} max-w-xl mx-auto`}>
-              Have a project in mind or want to collaborate? Feel free to reach out. I'm always open to discussing new opportunities.
+              Have a project in mind or want to collaborate? Feel free to reach out. I&apos;m always open to discussing new opportunities.
             </p>
           </motion.div>
 

@@ -64,7 +64,7 @@ export default function ParticlesBackground({ isDarkMode }: ParticlesBackgroundP
               force: 60, // Force de l'effet de parallaxe
             },
           },
-          resize: true, // Redimensionne les particules avec la fenêtre
+          resize: { enable: true },
         },
         modes: {
           // Configuration du mode "push" (clic)

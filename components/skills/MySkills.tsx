@@ -3,72 +3,131 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  FaReact,
-  FaJs,
-  FaNodeJs,
-  FaHtml5,
-  FaCss3Alt,
-  FaDatabase,
-  FaGitAlt,
+  SiHtml5,
+  SiJavascript,
+  SiPython,
+  SiCplusplus,
+  SiPhp,
+  SiReact,
+  SiNextdotjs,
+  SiNestjs,
+  SiTailwindcss,
+  SiFastapi,
+  SiExpo,
+  SiC,
+  SiDotnet,
+  SiPostgresql,
+  SiMysql,
+  SiMongodb,
+  SiSupabase,
+  SiFirebase,
+  SiGit,
+  SiGithub,
+  SiGitlab,
+} from "react-icons/si";
+import {
+  FaJava,
+  FaProjectDiagram,
+  FaNetworkWired,
+  FaCubes,
   FaChevronLeft,
   FaChevronRight,
 } from "react-icons/fa";
-import { TbBrandNextjs, TbBrandTailwind } from "react-icons/tb";
+import { TbBrandCSharp } from "react-icons/tb";
 import { useTheme } from "../../app/ThemeProvider";
 
-// J'ai ajouté un id unique pour chaque compétence pour une meilleure gestion des clés
-const skillsData = [
-  { id: 1, name: "HTML & CSS", icon: FaHtml5, category: "Frontend" },
-  { id: 2, name: "JavaScript", icon: FaJs, category: "Frontend" },
-  { id: 3, name: "React.js", icon: FaReact, category: "Frontend" },
-  { id: 4, name: "Next.js", icon: TbBrandNextjs, category: "Frontend" },
-  { id: 5, name: "Node.js", icon: FaNodeJs, category: "Backend" },
-  { id: 6, name: "Express", icon: FaNodeJs, category: "Backend" },
-  { id: 7, name: "MySQL", icon: FaDatabase, category: "Backend" },
-  { id: 8, name: "MongoDB", icon: FaDatabase, category: "Backend" },
-  { id: 9, name: "Tailwind CSS", icon: TbBrandTailwind, category: "Outils" },
-  { id: 10, name: "Git", icon: FaGitAlt, category: "Outils" },
-  { id: 11, name: "Webpack", icon: FaReact, category: "Outils" },
-  { id: 12, name: "TypeScript", icon: FaJs, category: "Frontend" },
+interface Skill {
+  id: number;
+  name: string;
+  icon: React.ComponentType<{ size?: number; className?: string }>;
+  category: string;
+}
+
+const skillsData: Skill[] = [
+  // Sprachen & Frameworks
+  { id: 1, name: "HTML & CSS", icon: SiHtml5, category: "Sprachen & Frameworks" },
+  { id: 2, name: "JavaScript", icon: SiJavascript, category: "Sprachen & Frameworks" },
+  { id: 3, name: "Python", icon: SiPython, category: "Sprachen & Frameworks" },
+  { id: 4, name: "C++", icon: SiCplusplus, category: "Sprachen & Frameworks" },
+  { id: 5, name: "Java", icon: FaJava, category: "Sprachen & Frameworks" },
+  { id: 6, name: "C#", icon: TbBrandCSharp, category: "Sprachen & Frameworks" },
+  { id: 7, name: "PHP", icon: SiPhp, category: "Sprachen & Frameworks" },
+  { id: 8, name: "React.js", icon: SiReact, category: "Sprachen & Frameworks" },
+  { id: 9, name: "Next.js", icon: SiNextdotjs, category: "Sprachen & Frameworks" },
+  { id: 10, name: "NestJS", icon: SiNestjs, category: "Sprachen & Frameworks" },
+  { id: 11, name: "Tailwind CSS", icon: SiTailwindcss, category: "Sprachen & Frameworks" },
+  { id: 12, name: "FastAPI", icon: SiFastapi, category: "Sprachen & Frameworks" },
+  { id: 13, name: "Expo", icon: SiExpo, category: "Sprachen & Frameworks" },
+  { id: 14, name: "C", icon: SiC, category: "Sprachen & Frameworks" },
+  { id: 15, name: "VB.NET", icon: SiDotnet, category: "Sprachen & Frameworks" },
+
+  // Datenbanken
+  { id: 16, name: "PostgreSQL", icon: SiPostgresql, category: "Datenbanken" },
+  { id: 17, name: "MySQL", icon: SiMysql, category: "Datenbanken" },
+  { id: 18, name: "MongoDB", icon: SiMongodb, category: "Datenbanken" },
+  { id: 19, name: "Supabase", icon: SiSupabase, category: "Datenbanken" },
+  { id: 20, name: "Firebase", icon: SiFirebase, category: "Datenbanken" },
+
+  // Architektur & Tools
+  { id: 21, name: "Git", icon: SiGit, category: "Architektur & Tools" },
+  { id: 22, name: "GitHub", icon: SiGithub, category: "Architektur & Tools" },
+  { id: 23, name: "GitLab", icon: SiGitlab, category: "Architektur & Tools" },
+  { id: 24, name: "UML-Modellierung", icon: FaProjectDiagram, category: "Architektur & Tools" },
+  { id: 25, name: "MERISE", icon: FaNetworkWired, category: "Architektur & Tools" },
+  { id: 26, name: "Software-Architektur", icon: FaCubes, category: "Architektur & Tools" },
 ];
 
-const categories = ["All", "Frontend", "Backend", "Outils"];
+const categories = [
+  "All",
+  "Sprachen & Frameworks",
+  "Datenbanken",
+  "Architektur & Tools",
+];
 
-const SkillCard = ({ name, icon: Icon }) => {
+interface SkillCardProps {
+  name: string;
+  icon: React.ComponentType<{ size?: number; className?: string }>;
+}
+
+const SkillCard: React.FC<SkillCardProps> = ({ name, icon: Icon }) => {
   const { isDarkMode } = useTheme();
 
   return (
     <motion.div
-      className={`group relative w-28 h-28 sm:w-36 sm:h-36 p-2 rounded-lg shadow-md border flex items-center justify-center cursor-pointer text-center focus-within:z-10 ${
+      className={`group relative w-28 h-28 sm:w-36 sm:h-36 p-3 rounded-xl shadow-md border flex flex-col items-center justify-center cursor-pointer text-center transition-colors duration-300 focus-within:z-10 ${
         isDarkMode
-          ? "bg-gray-800 border-gray-700"
-          : "bg-white border-gray-300"
+          ? "bg-[#111129] border-gray-700/80 hover:border-[#5b49d1]"
+          : "bg-white border-gray-200 hover:border-[#5b49d1]"
       }`}
       initial={{ opacity: 0, scale: 0.8 }}
       animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.5 }}
-      whileHover={{ scale: 1.05, transition: { duration: 0.2 } }}
-      tabIndex="0"
+      transition={{ duration: 0.3 }}
+      whileHover={{ scale: 1.05, y: -4 }}
+      tabIndex={0}
     >
       <motion.div
-        className="text-[#5b49d1]"
-        initial={{ rotate: 0 }}
-        whileHover={{ rotate: 360, transition: { duration: 0.5 } }}
+        className="text-[#5b49d1] transition-transform duration-300 group-hover:scale-110"
       >
-        <Icon size={56} />
+        <Icon size={44} />
       </motion.div>
 
+      <span
+        className={`mt-2 text-xs font-semibold max-w-full truncate px-1 ${
+          isDarkMode ? "text-gray-200" : "text-gray-700"
+        }`}
+      >
+        {name}
+      </span>
+
       <div
-        className={`absolute bottom-full mb-2 hidden group-hover:block group-focus-within:block px-3 py-1 text-xs rounded-md shadow-lg transform -translate-x-1/2 left-1/2 whitespace-nowrap ${
-          isDarkMode
-            ? "bg-gray-700 text-white"
-            : "bg-gray-200 text-gray-800"
+        className={`absolute bottom-full mb-2 hidden group-hover:block group-focus-within:block px-3 py-1 text-xs font-medium rounded-md shadow-lg transform -translate-x-1/2 left-1/2 whitespace-nowrap z-20 pointer-events-none ${
+          isDarkMode ? "bg-gray-800 text-white border border-gray-700" : "bg-gray-900 text-white"
         }`}
       >
         {name}
         <div
           className={`absolute top-full left-1/2 -translate-x-1/2 w-0 h-0 border-t-4 border-x-4 border-x-transparent ${
-            isDarkMode ? "border-t-gray-700" : "border-t-gray-200"
+            isDarkMode ? "border-t-gray-800" : "border-t-gray-900"
           }`}
         ></div>
       </div>
@@ -76,18 +135,17 @@ const SkillCard = ({ name, icon: Icon }) => {
   );
 };
 
-const MySkills = () => {
+const MySkills: React.FC = () => {
   const { isDarkMode } = useTheme();
   const [activeCategory, setActiveCategory] = useState("All");
   const [currentIndex, setCurrentIndex] = useState(0);
   const [cardsPerPage, setCardsPerPage] = useState(4);
 
-  // Fonction pour mettre à jour le nombre de cartes par page en fonction de la taille de l'écran
   const updateCardsPerPage = () => {
-    if (window.innerWidth < 640) { // On utilise 640px (sm) pour la cohérence Tailwind
+    if (window.innerWidth < 640) {
       setCardsPerPage(2);
-    } else if (window.innerWidth < 1024) { // Entre sm et lg, on peut mettre 3 cartes
-        setCardsPerPage(3);
+    } else if (window.innerWidth < 1024) {
+      setCardsPerPage(3);
     } else {
       setCardsPerPage(4);
     }
@@ -96,16 +154,21 @@ const MySkills = () => {
   useEffect(() => {
     updateCardsPerPage();
     window.addEventListener("resize", updateCardsPerPage);
-
     return () => window.removeEventListener("resize", updateCardsPerPage);
-  }, []); // L'array de dépendances vide assure que l'effet ne s'exécute qu'une seule fois après le montage
+  }, []);
 
   const filteredSkills =
     activeCategory === "All"
       ? skillsData
       : skillsData.filter((skill) => skill.category === activeCategory);
 
-  const totalPages = Math.ceil(filteredSkills.length / cardsPerPage);
+  const totalPages = Math.max(1, Math.ceil(filteredSkills.length / cardsPerPage));
+
+  useEffect(() => {
+    if (currentIndex >= totalPages) {
+      setCurrentIndex(0);
+    }
+  }, [currentIndex, totalPages]);
 
   const nextSlide = () => {
     setCurrentIndex((prevIndex) => (prevIndex + 1) % totalPages);
@@ -121,70 +184,25 @@ const MySkills = () => {
   );
 
   return (
-    <div className="w-full max-w-6xl mx-auto">
+    <div className="w-full max-w-6xl mx-auto px-2 sm:px-4">
       <div className="text-center mb-8">
         <h2
-          className={`text-3xl sm:text-4xl font-bold mb-4 ${
+          className={`text-3xl sm:text-4xl font-bold mb-3 ${
             isDarkMode ? "text-white" : "text-[#2D2D2D]"
           }`}
         >
-          My <span className="text-[#5b49d1]">skills</span>
+          Mes <span className="text-[#5b49d1]">compétences</span>
         </h2>
         <p
-          className={`mb-8 max-w-xl mx-auto h-6 ${
+          className={`max-w-xl mx-auto text-sm sm:text-base ${
             isDarkMode ? "text-gray-400" : "text-[#666666]"
           }`}
         >
-          Explore my technical skills across different development areas.
+          Découvrez mon savoir-faire technique à travers les différents langages, frameworks, bases de données et outils d&apos;architecture.
         </p>
       </div>
 
-      <div className="flex items-center justify-center relative max-w-full lg:max-w-4xl mx-auto">
-        <motion.button
-          onClick={prevSlide}
-          className={`p-2 rounded-full transition-colors duration-300 absolute left-0 z-10 ${
-            filteredSkills.length <= cardsPerPage ? "invisible" : "visible"
-          } ${
-            isDarkMode ? "hover:bg-gray-700" : "hover:bg-gray-200"
-          }`}
-          disabled={filteredSkills.length <= cardsPerPage || totalPages <= 1}
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.95 }}
-        >
-          <FaChevronLeft className="text-[#5b49d1] text-xl" />
-        </motion.button>
-
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={currentIndex}
-            className="grid grid-cols-2 lg:grid-cols-4 gap-8 w-full justify-items-center" // Ajustement des grilles et des gaps
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -20 }}
-            transition={{ duration: 0.3 }}
-          >
-            {displayedSkills.map((skill) => (
-              <SkillCard key={skill.id} {...skill} />
-            ))}
-          </motion.div>
-        </AnimatePresence>
-
-        <motion.button
-          onClick={nextSlide}
-          className={`p-2 rounded-full transition-colors duration-300 absolute right-0 z-10 ${
-            filteredSkills.length <= cardsPerPage ? "invisible" : "visible"
-          } ${
-            isDarkMode ? "hover:bg-gray-700" : "hover:bg-gray-200"
-          }`}
-          disabled={filteredSkills.length <= cardsPerPage || totalPages <= 1}
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.95 }}
-        >
-          <FaChevronRight className="text-[#5b49d1] text-xl" />
-        </motion.button>
-      </div>
-
-      <div className="flex flex-wrap justify-center space-x-2 sm:space-x-4 mt-8">
+      <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8">
         {categories.map((category) => (
           <motion.button
             key={category}
@@ -192,23 +210,92 @@ const MySkills = () => {
               setActiveCategory(category);
               setCurrentIndex(0);
             }}
-            className={`px-3 py-1 sm:px-4 sm:py-2 rounded-full font-semibold transition-colors duration-300 mb-2 text-xs sm:text-sm
-              ${
-                activeCategory === category
-                  ? "bg-[#5b49d1] text-white"
-                  : isDarkMode
-                  ? "bg-gray-700 text-gray-300 hover:text-white hover:bg-gray-600"
-                  : "bg-gray-200 text-gray-600 hover:bg-gray-300 hover:text-gray-800"
-              }`}
-            whileHover={{ scale: 1.1 }}
+            className={`px-4 py-2 rounded-full font-semibold transition-colors duration-300 text-xs sm:text-sm ${
+              activeCategory === category
+                ? "bg-[#5b49d1] text-white shadow-md"
+                : isDarkMode
+                ? "bg-gray-800 text-gray-300 hover:text-white hover:bg-gray-700"
+                : "bg-gray-200 text-gray-700 hover:bg-gray-300 hover:text-gray-900"
+            }`}
+            whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
             {category}
           </motion.button>
         ))}
       </div>
+
+      <div className="flex items-center justify-between relative max-w-4xl mx-auto px-6 sm:px-12">
+        {totalPages > 1 && (
+          <motion.button
+            onClick={prevSlide}
+            className={`p-3 rounded-full transition-colors duration-300 z-10 ${
+              isDarkMode
+                ? "bg-gray-800 text-white hover:bg-[#5b49d1]"
+                : "bg-gray-200 text-gray-800 hover:bg-[#5b49d1] hover:text-white"
+            }`}
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.95 }}
+            aria-label="Previous page"
+          >
+            <FaChevronLeft className="text-base sm:text-lg" />
+          </motion.button>
+        )}
+
+        <div className="w-full flex-1 mx-2 sm:mx-4 overflow-hidden">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`${activeCategory}-${currentIndex}`}
+              className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 justify-items-center py-2"
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+              transition={{ duration: 0.3 }}
+            >
+              {displayedSkills.map((skill) => (
+                <SkillCard key={skill.id} name={skill.name} icon={skill.icon} />
+              ))}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        {totalPages > 1 && (
+          <motion.button
+            onClick={nextSlide}
+            className={`p-3 rounded-full transition-colors duration-300 z-10 ${
+              isDarkMode
+                ? "bg-gray-800 text-white hover:bg-[#5b49d1]"
+                : "bg-gray-200 text-gray-800 hover:bg-[#5b49d1] hover:text-white"
+            }`}
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.95 }}
+            aria-label="Next page"
+          >
+            <FaChevronRight className="text-base sm:text-lg" />
+          </motion.button>
+        )}
+      </div>
+
+      {totalPages > 1 && (
+        <div className="flex justify-center mt-6 gap-2">
+          {Array.from({ length: totalPages }).map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setCurrentIndex(i)}
+              className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
+                currentIndex === i
+                  ? "bg-[#5b49d1] w-6"
+                  : isDarkMode
+                  ? "bg-gray-700 hover:bg-gray-600"
+                  : "bg-gray-300 hover:bg-gray-400"
+              }`}
+              aria-label={`Go to page ${i + 1}`}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 };
 
-export default MySkills;
+export default MySkills;

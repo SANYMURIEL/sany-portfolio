@@ -50,7 +50,7 @@ const aboutData: AboutData = {
     email: "sanymuriel17@gmail.com",
     languages: "French, English",
     profile: "I am a dynamic and motivated Software Engineering student. I have good skills, I am also proficient in Git/GitHub, and I demonstrate strong teamwork abilities. My goal is to create robust software solutions, while continuously developing my technical and interpersonal skills.",
-    skills: "Languages: HTML&CSS, JAVA, C#, C, JS; Frameworks & Libraries: REACT.JS, NEXT.JS, NODE.JS; Databases: MySQL, PostgreSQL, MONGODB; Versioning & Collaboration Tools: GITHUB, GITLAB",
+    skills: "Sprachen & Frameworks: HTML&CSS, JavaScript, Python, C++, Java, C#, PHP, React.js, Next.js, NestJS, Tailwind CSS, FastAPI, Expo, C, VB.NET; Datenbanken: PostgreSQL, MySQL, MongoDB, Supabase, Firebase; Architektur & Tools: Git, GitHub, GitLab, UML-Modellierung, MERISE, Software-Architektur",
     interests: "Reading, Basketball, Dance, New Technologies",
   },
   education: {
@@ -83,7 +83,7 @@ const newSectionVariants = {
     scale: 1,
     transition: {
       duration: 0.6,
-      ease: "easeOut",
+      ease: "easeOut" as const,
       when: "beforeChildren",
       staggerChildren: 0.15,
     },
